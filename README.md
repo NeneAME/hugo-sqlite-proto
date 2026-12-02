@@ -153,3 +153,9 @@ git log --format='%h %ad %s' --date=iso | head -20
 - Ejercicio 2: soporte de migración de páginas estáticas (`content/about.md` → tabla `pages`).
 - Ejercicio 5: soporte de etiquetas numéricas en `etiquetas_json`.
 - Informe completo en `P1.2-Martin.md`.
+
+## Práctica P1.3 (rama `mariadb`)
+
+- Añadido `tools/sqlite2maria.py` (volcado SQLite → MariaDB) y `tools/test_sqlite2maria.py` (13 pruebas nuevas; 27 en total).
+- Añadido objetivo `maria` en el `Makefile`.
+- Informe completo en `P1.3-Martin.md`.
