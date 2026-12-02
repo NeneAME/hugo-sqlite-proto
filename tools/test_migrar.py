@@ -41,6 +41,9 @@ class TestEtiquetas(unittest.TestCase):
         self.assertEqual(etiquetas_json(["sql", "Árbol B"]),
                          '{"sql":"sql","\\u00c1rbol B":"arbol-b"}')
 
+    def test_etiqueta_numerica(self):
+        self.assertEqual(etiquetas_json([2026, "sql"]), '{"2026":"2026","sql":"sql"}')
+
     def test_sin_etiquetas(self):
         self.assertEqual(etiquetas_json([]), "[]")
 
