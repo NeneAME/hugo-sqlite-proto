@@ -1,6 +1,6 @@
 # Hugo + SQLite (solo en build). Cada objetivo hace una cosa.
 .DEFAULT_GOAL := help
-.PHONY: index build serve check clean check-invites test migrar help
+.PHONY: index build serve check clean check-invites test migrar maria help
 
 index:   ## Markdown → SQLite → static/search.json + data/tags.json
 	python3 tools/index.py
@@ -25,6 +25,11 @@ test:   ## Prueba las funciones puras de tools/migrar.py
 migrar:   ## Markdown → SQLite de Chyrp Lite: make migrar DESTINO=/ruta/copia.sqlite [SIMULACRO=1]
 	@test -n "$(DESTINO)" || { echo "Uso: make migrar DESTINO=/ruta/copia.sqlite [SIMULACRO=1]"; exit 1; }
 	python3 tools/migrar.py --destino "$(DESTINO)" $(if $(SIMULACRO),--simulacro,)
+
+maria:   ## SQLite de Chyrp Lite -> SQL para MariaDB: make maria ORIGEN=/ruta/origen.sqlite
+	@test -n "$(ORIGEN)" || { echo "Uso: make maria ORIGEN=/ruta/origen.sqlite"; exit 1; }
+	mkdir -p build
+	python3 tools/sqlite2maria.py --origen "$(ORIGEN)" > build/chyrp.sql
 
 check-invites:   ## [profesor] Lista invitaciones de colaborador pendientes (gh auth login)
 	@gh api user/repository_invitations --jq '.[] | "\(.id)\t\(.repository.full_name)\tinvited_by=\(.invited_by.login)\t\(.created_at)"' \
