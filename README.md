@@ -145,3 +145,11 @@ git log --format='%h %ad %s' --date=iso | head -20
 ```
 
 "Recuerda ... KISS!" :-)
+
+## Práctica P1.2 (rama `chyrp-lite`)
+
+- Añadido `tools/migrar.py` (ETL Markdown → SQLite de Chyrp Lite) y `tools/test_migrar.py` (14 pruebas unitarias).
+- Añadidos objetivos `test` y `migrar` en el `Makefile`.
+- Ejercicio 2: soporte de migración de páginas estáticas (`content/about.md` → tabla `pages`).
+- Ejercicio 5: soporte de etiquetas numéricas en `etiquetas_json`.
+- Informe completo en `P1.2-Martin.md`.
